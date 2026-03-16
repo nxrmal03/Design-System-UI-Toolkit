@@ -1,0 +1,39 @@
+.root {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--ds-color-muted);
+  font: 650 12px/1.2 var(--ds-font-sans);
+  letter-spacing: 0.02em;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-1);
+  border: 1px solid var(--ds-color-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ds-color-fg);
+  outline: none;
+}
+
+.input:focus-visible {
+  box-shadow: var(--ds-focus-ring);
+}
+
+.input_error {
+  border-color: rgba(255, 77, 109, 0.6);
+}
+
+.hint {
+  color: var(--ds-color-muted);
+  font: 500 12px/1.45 var(--ds-font-sans);
+}
+
+.error {
+  color: rgba(255, 77, 109, 0.92);
+  font: 600 12px/1.45 var(--ds-font-sans);
+}
+

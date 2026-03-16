@@ -1,0 +1,33 @@
+.root {
+  background: radial-gradient(
+      1200px 600px at 0% 0%,
+      rgba(124, 92, 255, 0.24),
+      transparent 50%
+    ),
+    var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-2);
+  box-shadow: var(--ds-shadow-1);
+  overflow: hidden;
+}
+
+.header {
+  padding: var(--ds-space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.title {
+  margin: 0 0 8px;
+  font: 700 15px/1.2 var(--ds-font-sans);
+}
+
+.desc {
+  margin: 0;
+  color: var(--ds-color-muted);
+  font: 500 13px/1.5 var(--ds-font-sans);
+}
+
+.body {
+  padding: var(--ds-space-4);
+}
+
