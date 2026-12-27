@@ -1,10 +1,10 @@
-export const meta = {
-  title: 'Foundations/Design Tokens',
-}
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Design Tokens" />
 
 ## Tokens
 
-This starter exposes tokens as **CSS variables** in `src/lib/styles/tokens.css`, plus a JSON source of truth in `tokens/tokens.json`.
+This starter exposes tokens as **CSS variables** in `src/lib/styles/tokens.css`, generated from `tokens/tokens.json` by `npm run tokens`.
 
 ### Core CSS variables
 
@@ -15,6 +15,8 @@ This starter exposes tokens as **CSS variables** in `src/lib/styles/tokens.css`,
 - `--ds-color-muted`
 - `--ds-color-primary`
 - `--ds-color-danger`
+- `--ds-shadow-1`
+- `--ds-focus-ring`
 - `--ds-radius-1`, `--ds-radius-2`
 - `--ds-space-1` … `--ds-space-4`
 

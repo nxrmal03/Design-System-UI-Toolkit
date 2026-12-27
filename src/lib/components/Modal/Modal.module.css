@@ -1,14 +1,20 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
+.root {
+  width: min(560px, calc(100% - 36px));
+  max-width: none;
+  max-height: calc(100% - 36px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-fg);
+}
+
+.root::backdrop {
   background: rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  padding: 18px;
 }
 
 .dialog {
-  width: min(560px, 100%);
+  box-sizing: border-box;
   border-radius: var(--ds-radius-2);
   border: 1px solid var(--ds-color-border);
   background: rgba(15, 16, 22, 0.92);

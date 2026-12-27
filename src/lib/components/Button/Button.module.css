@@ -1,7 +1,9 @@
 .root {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--ds-font-sans);
   border-radius: var(--ds-radius-1);
   border: 1px solid transparent;
   padding: 10px 14px;
@@ -60,7 +62,7 @@
 
 .variant_danger {
   background: var(--ds-color-danger);
-  color: #111;
+  color: var(--ds-color-danger-contrast);
 }
 
 .icon {

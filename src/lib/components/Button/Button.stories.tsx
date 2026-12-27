@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Button } from './Button'
 
 const meta: Meta<typeof Button> = {
@@ -33,8 +34,18 @@ export const Nirmal: Story = {
   args: {
     children: "Button",
     variant: "primary",
-    size: "sm",
-    type: {}
+    size: "sm"
   }
 };
 
+export const Clicks: Story = {
+  args: { onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Button' })
+    await expect(button).toHaveAttribute('type', 'button')
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalledOnce()
+  },
+}
+
+export const Disabled: Story = { args: { disabled: true } }

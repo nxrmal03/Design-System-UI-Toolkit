@@ -5,14 +5,15 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist-lib',
+    copyPublicDir: false,
     lib: {
       entry: 'src/lib/index.ts',
-      name: 'DesignSystemUiToolkit',
       fileName: 'index',
+      cssFileName: 'index',
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['react', 'react-dom'],
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
     },
   },
 })
