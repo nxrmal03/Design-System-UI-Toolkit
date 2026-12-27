@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { forwardRef } from 'react'
 import { cx } from '../../utils/cx'
 import styles from './Button.module.css'
 
@@ -11,7 +12,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   leftIcon?: ReactNode
 }
 
-export function Button({
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
   variant = 'primary',
   size = 'md',
   leftIcon,
@@ -19,9 +20,10 @@ export function Button({
   children,
   type = 'button',
   ...props
-}: ButtonProps) {
+}, ref) {
   return (
     <button
+      ref={ref}
       type={type}
       className={cx(styles.root, styles[`variant_${variant}`], styles[`size_${size}`], className)}
       {...props}
@@ -30,5 +32,5 @@ export function Button({
       <span className={styles.label}>{children}</span>
     </button>
   )
-}
+})
 

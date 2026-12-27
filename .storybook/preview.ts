@@ -16,15 +16,10 @@ const preview: Preview = {
       // 'todo' - show a11y violations in the test UI only
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
-      test: 'todo'
+      test: 'error'
     },
-    backgrounds: {
-      default: 'App',
-      values: [
-        { name: 'App', value: 'var(--ds-color-bg)' },
-        { name: 'Surface', value: 'var(--ds-color-surface)' }
-      ]
-    }
+    // The toolkit is dark-only, and base.css already paints the page background.
+    backgrounds: { disable: true }
   }
 };
 

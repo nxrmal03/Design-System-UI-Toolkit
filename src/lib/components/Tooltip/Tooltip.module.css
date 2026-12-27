@@ -5,6 +5,9 @@
 
 .tip {
   position: absolute;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: max-content;
   left: 50%;
   bottom: calc(100% + 8px);
   transform: translateX(-50%);
@@ -12,11 +15,19 @@
   padding: 8px 10px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(15, 16, 22, 0.92);
+  background: #0f1016;
   color: var(--ds-color-fg);
   font: 600 12px/1.3 var(--ds-font-sans);
-  white-space: nowrap;
-  pointer-events: none;
+}
+
+/* Bridges the gap to the trigger so the pointer can move onto the tooltip. */
+.tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
 }
 
 .tipHidden {

@@ -18,7 +18,7 @@ export function App() {
           <p className="ds-dev__eyebrow">Design System UI Toolkit</p>
           <h1 className="ds-dev__title">Storybook-style components</h1>
           <p className="ds-dev__sub">
-            Local dev playground. Storybook will be added for full docs.
+            Local dev playground. Run Storybook for the full docs.
           </p>
         </div>
       </header>
@@ -59,8 +59,7 @@ export function App() {
       </section>
 
       <Modal open={open} title="Example modal" onClose={() => setOpen(false)}>
-        This starter uses a lightweight modal implementation (Escape + backdrop click).
-        Next we can add focus trapping and scroll lock if you want stricter a11y behavior.
+        Close this with Escape, the close button or a click on the backdrop.
       </Modal>
     </main>
   )

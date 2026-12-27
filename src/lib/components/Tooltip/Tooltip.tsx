@@ -1,60 +1,41 @@
-import type { FocusEvent, MouseEvent } from 'react'
-import { cloneElement, useId, useState } from 'react'
+import type { ReactElement } from 'react'
+import { cloneElement, useEffect, useId, useState } from 'react'
+import { cx } from '../../utils/cx'
 import styles from './Tooltip.module.css'
-
-type TooltipTriggerProps = {
-  'aria-describedby'?: string
-  onMouseEnter?: (e: MouseEvent) => void
-  onMouseLeave?: (e: MouseEvent) => void
-  onFocus?: (e: FocusEvent) => void
-  onBlur?: (e: FocusEvent) => void
-}
 
 export type TooltipProps = {
   content: string
-  children: React.ReactElement<TooltipTriggerProps>
+  children: ReactElement<{ 'aria-describedby'?: string }>
 }
 
 export function Tooltip({ content, children }: TooltipProps) {
   const id = useId()
   const [open, setOpen] = useState(false)
 
-  const trigger = cloneElement(children, {
-    'aria-describedby': id,
-    onMouseEnter: (e: MouseEvent) => {
-      children.props.onMouseEnter?.(e)
-      setOpen(true)
-    },
-    onMouseLeave: (e: MouseEvent) => {
-      children.props.onMouseLeave?.(e)
-      setOpen(false)
-    },
-    onFocus: (e: FocusEvent) => {
-      children.props.onFocus?.(e)
-      setOpen(true)
-    },
-    onBlur: (e: FocusEvent) => {
-      children.props.onBlur?.(e)
-      setOpen(false)
-    },
-  })
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   return (
-    <span className={styles.wrap}>
-      {/*
-        We keep this simple for a UI toolkit starter:
-        - hover + focus shows tooltip
-        - aria-describedby links trigger to tooltip content
-      */}
-      {trigger}
-      <span
-        id={id}
-        role="tooltip"
-        className={open ? styles.tip : styles.tipHidden}
-      >
+    // The handlers sit on the wrapper so the tooltip stays open while the pointer is over it.
+    <span
+      className={styles.wrap}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+    >
+      {cloneElement(children, {
+        'aria-describedby': cx(children.props['aria-describedby'], id),
+      })}
+      <span id={id} role="tooltip" className={open ? styles.tip : styles.tipHidden}>
         {content}
       </span>
     </span>
   )
 }
-

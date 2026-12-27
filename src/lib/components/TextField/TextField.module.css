@@ -10,7 +10,9 @@
 }
 
 .input {
+  box-sizing: border-box;
   width: 100%;
+  font: 400 14px/1.4 var(--ds-font-sans);
   padding: 10px 12px;
   border-radius: var(--ds-radius-1);
   border: 1px solid var(--ds-color-border);

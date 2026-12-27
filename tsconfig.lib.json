@@ -8,6 +8,7 @@
     "outDir": "./dist-lib",
     "stripInternal": true
   },
-  "include": ["src/lib", "src/vite-env.d.ts"]
+  "include": ["src/lib", "src/vite-env.d.ts"],
+  "exclude": ["src/**/*.stories.tsx"]
 }
 

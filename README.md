@@ -4,7 +4,7 @@ A starter **React component library** with **design tokens**, **CSS3 styling**, 
 
 ## What’s inside
 
-- **Tokens**: `src/lib/styles/tokens.css` (CSS variables) + `tokens/tokens.json` (source of truth)
+- **Tokens**: `tokens/tokens.json` (source of truth) + `src/lib/styles/tokens.css` (CSS variables generated from it)
 - **Styles**: `src/lib/styles/base.css` (small reset + base defaults)
 - **Components**: `src/lib/components/*` (Button, TextField, Card, Modal, Tooltip)
 - **Library entry (public exports)**: `src/lib/index.ts`
@@ -46,7 +46,9 @@ npm run build:lib
 - **`npm run storybook`**: run Storybook locally on port `6006`
 - **`npm run build-storybook`**: build Storybook to `storybook-static/`
 - **`npm run build:lib`**: build the component library to `dist-lib/`
+- **`npm run tokens`**: regenerate `tokens.css` from `tokens/tokens.json`
 - **`npm run typecheck`**: TypeScript typecheck
+- **`npm test`**: run every story in a real browser, including its interaction and accessibility checks (run `npx playwright install chromium` once first)
 
 ## Project structure (quick map)
 
@@ -67,29 +69,39 @@ storybook-static/             # Storybook build output (generated)
 
 ## Reuse the library in another React project (local install)
 
-1) Build the library:
+1) Build and pack the library:
 
 ```bash
 npm run build:lib
+npm pack
 ```
 
-2) In your other project, install this toolkit via local path:
+2) In your other project, install the packed file (React 18 or newer is required):
 
 ```bash
-npm install "C:\Users\NIRMAL PC\Desktop\Design System UI Toolkit"
+npm install /path/to/design-system-ui-toolkit-0.0.0.tgz
 ```
 
 3) Import components and the built CSS:
 
 ```ts
 import { Button, TextField } from 'design-system-ui-toolkit'
-import 'design-system-ui-toolkit/dist-lib/index.css'
+import 'design-system-ui-toolkit/styles.css'
+```
+
+4) The components are designed for a dark page, so set the page colors from the tokens:
+
+```css
+body {
+  background: var(--ds-color-bg);
+  color: var(--ds-color-fg);
+}
 ```
 
 ## Adding tokens
 
 1) Update `tokens/tokens.json`
-2) Mirror changes in `src/lib/styles/tokens.css` (manual for now)
+2) Run `npm run tokens` to regenerate `src/lib/styles/tokens.css`
 3) Use tokens via `var(--ds-...)` in component CSS Modules
 
 ## Adding a new component (recommended pattern)
@@ -105,5 +117,5 @@ import 'design-system-ui-toolkit/dist-lib/index.css'
 
 1. Define tokens in Figma (color, type, spacing, radius)
 2. Sync into `tokens/tokens.json`
-3. Keep `src/lib/styles/tokens.css` aligned with the JSON (can be automated later via a token pipeline)
+3. Run `npm run tokens` to update `src/lib/styles/tokens.css`
 4. Build components strictly in terms of tokens + patterns
