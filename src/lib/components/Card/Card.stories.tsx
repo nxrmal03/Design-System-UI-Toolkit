@@ -15,10 +15,15 @@ export default meta
 type Story = StoryObj<typeof Card>
 
 export const Default: Story = {
+  args: {
+    title: "Action Card",
+    description: "This is to remind an action that's it"
+  },
+
   render: (args) => (
     <Card {...args}>
       <Button variant="secondary">Action</Button>
     </Card>
-  ),
+  )
 }
 
